@@ -32,7 +32,15 @@ if(CIMGUI_INCLUDE_DEMOS)
     set(SOURCES ${SOURCES} cimplot/implot/implot_demo.cpp)
 endif()
 
-add_library(cimgui SHARED
+# Static on Emscripten, because .NET links browser-wasm natives into the app. Emscripten
+# 3.x turned SHARED into a static archive on its own; 6.0.2 builds a real side module.
+if(EMSCRIPTEN)
+    set(CIMGUI_LIBRARY_TYPE STATIC)
+else()
+    set(CIMGUI_LIBRARY_TYPE SHARED)
+endif()
+
+add_library(cimgui ${CIMGUI_LIBRARY_TYPE}
     cimgui/cimgui.cpp
     cimgui/imgui/imgui.cpp
     cimgui/imgui/imgui_draw.cpp
