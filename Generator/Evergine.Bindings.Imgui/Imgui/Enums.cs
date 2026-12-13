@@ -78,6 +78,10 @@ namespace Evergine.Bindings.Imgui
 		HasSetMousePos = 4,
 		RendererHasVtxOffset = 8,
 		RendererHasTextures = 16,
+		RendererHasViewports = 1024,
+		PlatformHasViewports = 2048,
+		HasMouseHoveredViewport = 4096,
+		HasParentViewport = 8192,
 	}
 
 	[Flags]
@@ -151,26 +155,28 @@ namespace Evergine.Bindings.Imgui
 		TabDimmed = 39,
 		TabDimmedSelected = 40,
 		TabDimmedSelectedOverline = 41,
-		PlotLines = 42,
-		PlotLinesHovered = 43,
-		PlotHistogram = 44,
-		PlotHistogramHovered = 45,
-		TableHeaderBg = 46,
-		TableBorderStrong = 47,
-		TableBorderLight = 48,
-		TableRowBg = 49,
-		TableRowBgAlt = 50,
-		TextLink = 51,
-		TextSelectedBg = 52,
-		TreeLines = 53,
-		DragDropTarget = 54,
-		DragDropTargetBg = 55,
-		UnsavedMarker = 56,
-		NavCursor = 57,
-		NavWindowingHighlight = 58,
-		NavWindowingDimBg = 59,
-		ModalWindowDimBg = 60,
-		COUNT = 61,
+		DockingPreview = 42,
+		DockingEmptyBg = 43,
+		PlotLines = 44,
+		PlotLinesHovered = 45,
+		PlotHistogram = 46,
+		PlotHistogramHovered = 47,
+		TableHeaderBg = 48,
+		TableBorderStrong = 49,
+		TableBorderLight = 50,
+		TableRowBg = 51,
+		TableRowBgAlt = 52,
+		TextLink = 53,
+		TextSelectedBg = 54,
+		TreeLines = 55,
+		DragDropTarget = 56,
+		DragDropTargetBg = 57,
+		UnsavedMarker = 58,
+		NavCursor = 59,
+		NavWindowingHighlight = 60,
+		NavWindowingDimBg = 61,
+		ModalWindowDimBg = 62,
+		COUNT = 63,
 	}
 
 	[Flags]
@@ -244,6 +250,8 @@ namespace Evergine.Bindings.Imgui
 		NoMouse = 16,
 		NoMouseCursorChange = 32,
 		NoKeyboard = 64,
+		DockingEnable = 128,
+		ViewportsEnable = 1024,
 		IsSRGB = 1048576,
 		IsTouchScreen = 2097152,
 	}
@@ -276,6 +284,19 @@ namespace Evergine.Bindings.Imgui
 	}
 
 	[Flags]
+	public enum ImGuiDockNodeFlags
+	{
+		None = 0,
+		KeepAliveOnly = 1,
+		NoDockingOverCentralNode = 4,
+		PassthruCentralNode = 8,
+		NoDockingSplit = 16,
+		NoResize = 32,
+		AutoHideTabBar = 64,
+		NoUndocking = 128,
+	}
+
+	[Flags]
 	public enum ImGuiDragDropFlags
 	{
 		None = 0,
@@ -302,6 +323,7 @@ namespace Evergine.Bindings.Imgui
 		RootWindow = 2,
 		AnyWindow = 4,
 		NoPopupHierarchy = 8,
+		DockHierarchy = 16,
 		RootAndChildWindows = 3,
 	}
 
@@ -329,6 +351,7 @@ namespace Evergine.Bindings.Imgui
 		RootWindow = 2,
 		AnyWindow = 4,
 		NoPopupHierarchy = 8,
+		DockHierarchy = 16,
 		AllowWhenBlockedByPopup = 32,
 		AllowWhenBlockedByActiveItem = 128,
 		AllowWhenOverlappedByItem = 256,
@@ -752,7 +775,8 @@ namespace Evergine.Bindings.Imgui
 		SeparatorTextBorderSize = 41,
 		SeparatorTextAlign = 42,
 		SeparatorTextPadding = 43,
-		COUNT = 44,
+		DockingSeparatorSize = 44,
+		COUNT = 45,
 	}
 
 	[Flags]
@@ -912,6 +936,17 @@ namespace Evergine.Bindings.Imgui
 		IsPlatformWindow = 1,
 		IsPlatformMonitor = 2,
 		OwnedByApp = 4,
+		NoDecoration = 8,
+		NoTaskBarIcon = 16,
+		NoFocusOnAppearing = 32,
+		NoFocusOnClick = 64,
+		NoInputs = 128,
+		NoRendererClear = 256,
+		NoAutoMerge = 512,
+		TopMost = 1024,
+		CanHostOtherWindows = 2048,
+		IsMinimized = 4096,
+		IsFocused = 8192,
 	}
 
 	[Flags]
@@ -937,9 +972,11 @@ namespace Evergine.Bindings.Imgui
 		NoNavInputs = 65536,
 		NoNavFocus = 131072,
 		UnsavedDocument = 262144,
+		NoDocking = 524288,
 		NoNav = 196608,
 		NoDecoration = 43,
 		NoInputs = 197120,
+		DockNodeHost = 8388608,
 		ChildWindow = 16777216,
 		Tooltip = 33554432,
 		Popup = 67108864,

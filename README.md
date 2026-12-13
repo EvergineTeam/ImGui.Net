@@ -8,6 +8,8 @@ You will find c# bindings of the most popular imgui libraries as well, Imguizmo,
 [![CD](https://github.com/EvergineTeam/ImGui.Net/actions/workflows/cd.yml/badge.svg)](https://github.com/EvergineTeam/ImGui.Net/actions/workflows/cd.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.Imgui?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.Imgui)
 
+> Targets .NET 11 (`net11.0`). On .NET 10, stay on `Evergine.Bindings.Imgui` 2026.11.4.37, the last version built for it.
+
 ## How it works
 
 This automated binding are generated based on the cimgui project json outputs:
@@ -36,7 +38,7 @@ Check at `Generator\Test` an Evergine project created with the default template 
 
 ## Requirements
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
+- [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0)
 
 ## Development
 

@@ -948,6 +948,18 @@ namespace Evergine.Bindings.Imgui
 		public byte ConfigNavEscapeClearFocusWindow;
 		public byte ConfigNavCursorVisibleAuto;
 		public byte ConfigNavCursorVisibleAlways;
+		public byte ConfigDockingNoSplit;
+		public byte ConfigDockingNoDockingOver;
+		public byte ConfigDockingWithShift;
+		public byte ConfigDockingAlwaysTabBar;
+		public byte ConfigDockingTransparentPayload;
+		public byte ConfigViewportsNoAutoMerge;
+		public byte ConfigViewportsNoTaskBarIcon;
+		public byte ConfigViewportsNoDecoration;
+		public byte ConfigViewportsNoDefaultParent;
+		public byte ConfigViewportsPlatformFocusSetsImGuiFocus;
+		public byte ConfigDpiScaleFonts;
+		public byte ConfigDpiScaleViewports;
 		public byte ConfigMacOSXBehaviors;
 		public byte ConfigInputTrickleEventQueue;
 		public byte ConfigInputTextCursorBlink;
@@ -1004,6 +1016,7 @@ namespace Evergine.Bindings.Imgui
 		public float MouseWheel;
 		public float MouseWheelH;
 		public ImGuiMouseSource MouseSource;
+		public uint MouseHoveredViewport;
 		public byte KeyCtrl;
 		public byte KeyShift;
 		public byte KeyAlt;
@@ -1184,6 +1197,11 @@ namespace Evergine.Bindings.Imgui
 		public byte MouseCtrlLeftAsRightClick;
 		public fixed float MouseDownDuration[5];
 		public fixed float MouseDownDurationPrev[5];
+		public Vector2 MouseDragMaxDistanceAbs_0;
+		public Vector2 MouseDragMaxDistanceAbs_1;
+		public Vector2 MouseDragMaxDistanceAbs_2;
+		public Vector2 MouseDragMaxDistanceAbs_3;
+		public Vector2 MouseDragMaxDistanceAbs_4;
 		public fixed float MouseDragMaxDistanceSqr[5];
 		public float PenPressure;
 		public byte AppFocusLost;
@@ -1234,6 +1252,11 @@ namespace Evergine.Bindings.Imgui
 		public void AddMouseSourceEvent(ImGuiMouseSource source)
 		{
 			ImguiNative.ImGuiIO_AddMouseSourceEvent(self, source);
+		}
+
+		public void AddMouseViewportEvent(uint id)
+		{
+			ImguiNative.ImGuiIO_AddMouseViewportEvent(self, id);
 		}
 
 		public void AddMouseWheelEvent(float wheel_x, float wheel_y)
@@ -1445,7 +1468,34 @@ namespace Evergine.Bindings.Imgui
 		public IntPtr DrawCallback_SetSamplerLinear;
 		public IntPtr DrawCallback_SetSamplerNearest;
 		public IntPtr DrawCallback_SetSamplerFromTex;
+		public IntPtr Platform_CreateWindow;
+		public IntPtr Platform_DestroyWindow;
+		public IntPtr Platform_ShowWindow;
+		public IntPtr Platform_SetWindowPos;
+		public IntPtr Platform_GetWindowPos;
+		public IntPtr Platform_SetWindowSize;
+		public IntPtr Platform_GetWindowSize;
+		public IntPtr Platform_GetWindowFramebufferScale;
+		public IntPtr Platform_SetWindowFocus;
+		public IntPtr Platform_GetWindowFocus;
+		public IntPtr Platform_GetWindowMinimized;
+		public IntPtr Platform_SetWindowTitle;
+		public IntPtr Platform_SetWindowAlpha;
+		public IntPtr Platform_UpdateWindow;
+		public IntPtr Platform_RenderWindow;
+		public IntPtr Platform_SwapBuffers;
+		public IntPtr Platform_GetWindowDpiScale;
+		public IntPtr Platform_OnChangedViewport;
+		public IntPtr Platform_GetWindowWorkAreaInsets;
+		public IntPtr Platform_CreateVkSurface;
+		public IntPtr Renderer_CreateWindow;
+		public IntPtr Renderer_DestroyWindow;
+		public IntPtr Renderer_SetWindowSize;
+		public IntPtr Renderer_RenderWindow;
+		public IntPtr Renderer_SwapBuffers;
+		public ImVector Monitors;
 		public ImVector Textures;
+		public ImVector Viewports;
 
 		public void ClearPlatformHandlers()
 		{
@@ -1468,6 +1518,16 @@ namespace Evergine.Bindings.Imgui
 		public Vector2 InputPos;
 		public float InputLineHeight;
 		public uint ViewportId;
+	}
+
+	public unsafe partial struct ImGuiPlatformMonitor
+	{
+		public Vector2 MainPos;
+		public Vector2 MainSize;
+		public Vector2 WorkPos;
+		public Vector2 WorkSize;
+		public float DpiScale;
+		public void* PlatformHandle;
 	}
 
 	public unsafe partial struct ImGuiSelectionBasicStorage
@@ -1696,7 +1756,11 @@ namespace Evergine.Bindings.Imgui
 		public Vector2 SeparatorTextPadding;
 		public Vector2 DisplayWindowPadding;
 		public Vector2 DisplaySafeAreaPadding;
+		public byte DockingNodeHasCloseButton;
+		public float DockingSeparatorSize;
 		public float MouseCursorScale;
+		public Vector2 SymbolArrowSizeFactor;
+		public float SymbolArrowThicknessFactor;
 		public byte AntiAliasedLines;
 		public byte AntiAliasedLineEnds;
 		public byte AntiAliasedFill;
@@ -1763,6 +1827,8 @@ namespace Evergine.Bindings.Imgui
 		public Vector4 Colors_58;
 		public Vector4 Colors_59;
 		public Vector4 Colors_60;
+		public Vector4 Colors_61;
+		public Vector4 Colors_62;
 		public float HoverStationaryDelay;
 		public float HoverDelayShort;
 		public float HoverDelayNormal;
@@ -1907,12 +1973,28 @@ namespace Evergine.Bindings.Imgui
 		public Vector2 FramebufferScale;
 		public Vector2 WorkPos;
 		public Vector2 WorkSize;
+		public float DpiScale;
+		public uint ParentViewportId;
+		public ImGuiViewport* ParentViewport;
+		public ImDrawData* DrawData;
+		public void* RendererUserData;
+		public void* PlatformUserData;
+		public void* PlatformIconData;
 		public void* PlatformHandle;
 		public void* PlatformHandleRaw;
+		public byte PlatformWindowCreated;
+		public byte PlatformRequestMove;
+		public byte PlatformRequestResize;
+		public byte PlatformRequestClose;
 
 		public Vector2 GetCenter()
 		{
 			return ImguiNative.ImGuiViewport_GetCenter(self);
+		}
+
+		public string GetDebugName()
+		{
+			return ImguiNative.ImGuiViewport_GetDebugName(self);
 		}
 
 		public Vector2 GetWorkCenter()
@@ -1922,6 +2004,20 @@ namespace Evergine.Bindings.Imgui
 
 		public ImGuiViewport* self => (ImGuiViewport*)Unsafe.AsPointer(ref this);
 
+	}
+
+	public unsafe partial struct ImGuiWindowClass
+	{
+		public uint ClassId;
+		public uint ParentViewportId;
+		public uint FocusRouteParentWindowId;
+		public ImGuiViewportFlags ViewportFlagsOverrideSet;
+		public ImGuiViewportFlags ViewportFlagsOverrideClear;
+		public ImGuiTabItemFlags TabItemFlagsOverrideSet;
+		public ImGuiDockNodeFlags DockNodeFlagsOverrideSet;
+		public byte DockingAlwaysTabBar;
+		public byte DockingAllowUnclassed;
+		public void* PlatformIconData;
 	}
 
 	public unsafe partial struct ImTextureData
