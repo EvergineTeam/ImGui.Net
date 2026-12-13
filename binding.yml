@@ -5,7 +5,7 @@ toolbox: 1.22.0
 package:
   id: Evergine.Bindings.Imgui
   project: Generator/Evergine.Bindings.Imgui/Evergine.Bindings.Imgui.csproj
-  target-framework: net10.0
+  target-framework: net11.0
   runtime-identifier: win-x64
 
 upstream:
@@ -97,7 +97,7 @@ generator:
 #    case-insensitive. Keep CI and CD on windows-latest.
 #
 # 2. The wasm target must be built with the Emscripten the .NET SDK links with,
-#    currently 3.1.56 (LLVM 19). Do not raise it past what dotnet/emsdk pins.
+#    currently 6.0.2 for .NET 11. Do not raise it past what dotnet/emsdk pins.
 #
 # 3. The exported definitions above and the native binaries must come from the same
 #    revision. check-exports-fresh.py enforces it, and the CD refuses to publish if it
