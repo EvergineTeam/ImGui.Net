@@ -125,6 +125,9 @@ def build_linux(target):
     new_dir(dstFolder)
     shutil.copy2(srcFolder, dstFolder)
 
+# Built without FreeType. A static archive cannot carry it, and the .NET application
+# that links cimgui.a does not link the Emscripten port either, so with it on the archive
+# was left needing 16 FT_* functions and failed on the first font loaded in the browser.
 def build_wasm():
     if "EMSDK" in os.environ:
         emsdkPath = os.environ["EMSDK"]
@@ -156,17 +159,9 @@ def build_wasm():
     cmake_cmd = ["cmake",
         "-DCMAKE_TOOLCHAIN_FILE=" + emsdkToolchain,
         "-DCMAKE_CROSSCOMPILING_EMULATOR=" + emsdkNodePath,
-        # FreeType is no longer disabled here. The CMakeLists asks Emscripten for its
-        # own port when IMGUI_FREETYPE is on, which is what makes the three
-        # ImGuiFreeType_* functions exist on this platform too -- they were declared in
-        # the bindings and exported by none of the seven.
-        #
-        # CMAKE_LD_FLAGS, which used to carry the same flag, is not a variable CMake
-        # reads; the linker ones are CMAKE_SHARED_LINKER_FLAGS and friends. It was
-        # doing nothing, so it is gone rather than corrected.
         "-DCMAKE_CXX_FLAGS=-s WASM=1",
         "-DCMAKE_C_FLAGS=-s WASM=1",
-    ] + common_cmake_args(target, buildMode, True)
+    ] + common_cmake_args(target, buildMode, False)
     if useNinja: # will will try to use ninja (even in windows) if available
         cmake_cmd.append("-GNinja")
     subprocess.call(cmake_cmd)
