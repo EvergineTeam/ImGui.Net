@@ -108,6 +108,16 @@ jobs:
         cd NativeLibraries
         python3 build.py ${{matrix.target}}
 
+    # .NET links this archive into the application with nothing beside it, so whatever
+    # it leaves undefined is missing in the browser. The Web templates allow undefined
+    # symbols, which is how an archive needing FreeType was published and only failed
+    # there. --no-gc-sections because the linker only reports what live code needs, and
+    # with no entry point nothing is live.
+    - name: Check the wasm archive links on its own
+      if: matrix.arch == 'wasm'
+      run: |
+        emcc -Wl,--whole-archive NativeLibraries/build/OUT/browser-wasm/native/cimgui.a -Wl,--no-whole-archive -Wl,--no-gc-sections --no-entry -o "$RUNNER_TEMP/cimgui.js"
+
     # Staged at the path it will occupy in the repository, so whoever consumes this
     # unpacks it over the working tree and is done. The CD used to carry seven
     # Copy-Item lines doing this by hand, one per platform, which is seven places to
